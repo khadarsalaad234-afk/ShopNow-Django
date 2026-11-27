@@ -236,6 +236,22 @@
 
     <h2 class="section-title">Our Featured Products</h2>
 
+    <!-- ADD PRODUCT BUTTON -->
+
+    {% if user.is_staff %}
+
+        <div class="text-end mb-4">
+
+            <a href="{% url 'product_create' %}"
+               class="btn btn-success">
+                + Add Product
+            </a>
+
+        </div>
+
+    {% endif %}
+
+
     <div class="row g-4">
 
         {% for product in featured_products %}
@@ -276,10 +292,33 @@
                             Stock: {{ product.stock }}
                         </p>
 
+                        <!-- VIEW DETAILS -->
+
                         <a href="{% url 'product_detail' product.id %}"
                            class="btn btn-primary w-100">
                             View Details
                         </a>
+
+
+                        <!-- EDIT AND DELETE -->
+
+                        {% if user.is_staff %}
+
+                            <div class="d-flex gap-2 mt-2">
+
+                                <a href="{% url 'product_update' product.id %}"
+                                   class="btn btn-warning w-50">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'product_delete' product.id %}"
+                                   class="btn btn-danger w-50">
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        {% endif %}
 
                     </div>
 
