@@ -1,0 +1,40 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Delete Product - ShopNow{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-sm mx-auto" style="max-width: 500px;">
+
+        <div class="card-body text-center">
+
+            <h3 class="text-danger">Delete Product</h3>
+
+            <p>
+                Are you sure you want to delete
+                <strong>{{ product.name }}</strong>?
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+                    Yes, Delete
+                </button>
+
+                <a href="{% url 'products' %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
