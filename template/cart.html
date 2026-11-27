@@ -1,0 +1,78 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Shopping Cart - ShopNow{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">My Shopping Cart</h2>
+
+    {% if cart_items %}
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in cart_items %}
+
+                        <tr>
+                            <td>{{ item.product.name }}</td>
+
+                            <td>${{ item.product.price }}</td>
+
+                            <td>{{ item.quantity }}</td>
+
+                            <td>${{ item.subtotal }}</td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+                <tfoot>
+
+                    <tr>
+                        <td colspan="3" class="text-end">
+                            <strong>Cart Total:</strong>
+                        </td>
+
+                        <td>
+                            <strong>${{ cart_total }}</strong>
+                        </td>
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-info">
+            Your cart is empty!
+        </div>
+
+    {% endif %}
+
+    <a href="{% url 'products' %}"
+       class="btn btn-outline-primary mt-3">
+        Continue Shopping
+    </a>
+
+</div>
+
+{% endblock %}

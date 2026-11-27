@@ -1,0 +1,144 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Checkout - ShopNow{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <h2 class="mb-4">Checkout</h2>
+
+    <div class="row">
+
+        <!-- ORDER SUMMARY -->
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-dark text-white">
+                    Order Summary
+                </div>
+
+                <div class="card-body">
+
+                    {% for item in cart_items %}
+
+                        <div class="d-flex justify-content-between mb-3">
+
+                            <span>
+                                {{ item.product.name }} × {{ item.quantity }}
+                            </span>
+
+                            <span>
+                                ${{ item.subtotal }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                    <hr>
+
+                    <h5 class="text-end">
+                        Total: ${{ cart_total }}
+                    </h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DELIVERY INFORMATION -->
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-primary text-white">
+                    Delivery Information
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="full_name"
+                                class="form-control"
+                                placeholder="Enter your full name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Phone
+                            </label>
+
+                            <input
+                                type="tel"
+                                name="phone"
+                                class="form-control"
+                                placeholder="Enter your phone number"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Delivery Address
+                            </label>
+
+                            <textarea
+                                name="address"
+                                class="form-control"
+                                rows="3"
+                                placeholder="Enter your delivery address"
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-success w-100"
+                        >
+                            Place Order
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <a href="{% url 'cart' %}" class="btn btn-outline-secondary mt-3">
+        Back to Cart
+    </a>
+
+</div>
+
+{% endblock %}

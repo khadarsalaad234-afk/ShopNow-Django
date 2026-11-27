@@ -1,0 +1,67 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Our Products - ShopNow{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">Our Products</h2>
+
+    <div class="row g-4">
+
+        {% for product in products %}
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card h-100 shadow-sm">
+
+                {% if product.image_url %}
+                    <img src="{{ product.image_url }}"
+                         class="card-img-top"
+                         style="height: 200px; object-fit: cover;"
+                         alt="{{ product.name }}">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        <a href="{% url 'product_detail' product.id %}"
+                           class="text-decoration-none">
+                            {{ product.name }}
+                        </a>
+                    </h5>
+
+                    <p class="card-text">
+                        {{ product.description }}
+                    </p>
+
+                    <h5 class="text-primary">
+                        ${{ product.price }}
+                    </h5>
+
+                    <p>Stock: {{ product.stock }}</p>
+
+                    <a href="{% url 'product_detail' product.id %}"
+                       class="btn btn-primary w-100">
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p class="text-center">No products available yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

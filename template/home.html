@@ -1,0 +1,400 @@
+
+{% extends 'base.html' %}
+
+{% block title %}ShopNow - Online Shopping{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f9fa;
+    }
+
+    .navbar {
+        background-color: #172554;
+    }
+
+    .navbar-brand {
+        font-size: 25px;
+        font-weight: bold;
+        color: white !important;
+    }
+
+    .navbar .nav-link {
+        color: white !important;
+        margin-left: 12px;
+    }
+
+    .hero {
+        background: linear-gradient(120deg, #172554, #2563eb);
+        color: white;
+        padding: 100px 20px;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        font-weight: bold;
+    }
+
+    .hero p {
+        font-size: 19px;
+        margin-top: 15px;
+    }
+
+    .section-title {
+        font-weight: bold;
+        margin-bottom: 35px;
+        text-align: center;
+    }
+
+    .product-card {
+        border: none;
+        border-radius: 12px;
+        transition: 0.3s;
+        overflow: hidden;
+    }
+
+    .product-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .product-card img {
+        height: 210px;
+        object-fit: cover;
+    }
+
+    .no-image {
+        height: 210px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #e5e7eb;
+        font-size: 55px;
+    }
+
+    .price {
+        color: #2563eb;
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    .about-section {
+        background-color: white;
+        padding: 70px 20px;
+    }
+
+    .contact-section {
+        padding: 70px 20px;
+        background-color: #eaf0ff;
+    }
+
+    footer {
+        background-color: #172554;
+        color: white;
+        padding: 25px;
+        text-align: center;
+    }
+
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 34px;
+        }
+    }
+</style>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand" href="{% url 'home' %}">
+            ShopNow
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'products' %}">Products</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+
+                {% if user.is_authenticated %}
+
+                    <li class="nav-item">
+                        <span class="nav-link">
+                            Welcome, {{ user.username }}
+                        </span>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-danger ms-lg-2"
+                           href="{% url 'logout' %}">
+                            Logout
+                        </a>
+                    </li>
+
+                {% else %}
+
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light ms-lg-2"
+                           href="{% url 'login' %}">
+                            Login
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-warning ms-lg-2"
+                           href="{% url 'register' %}">
+                            Register
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <h1>Welcome to ShopNow</h1>
+
+        <p>
+            Discover amazing products at affordable prices.
+            Shop easily and enjoy your shopping experience.
+        </p>
+
+        <a href="{% url 'products' %}"
+           class="btn btn-warning btn-lg mt-3">
+            Shop Now
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- DJANGO MESSAGES -->
+
+<div class="container mt-3">
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+</div>
+
+
+<!-- PRODUCTS SECTION -->
+
+<section class="container py-5" id="products">
+
+    <h2 class="section-title">Our Featured Products</h2>
+
+    <div class="row g-4">
+
+        {% for product in featured_products %}
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="card product-card h-100 shadow-sm">
+
+                    {% if product.image_url %}
+
+                        <img src="{{ product.image_url }}"
+                             class="card-img-top"
+                             alt="{{ product.name }}">
+
+                    {% else %}
+
+                        <div class="no-image">
+                            🛍️
+                        </div>
+
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            {{ product.name }}
+                        </h5>
+
+                        <p class="card-text">
+                            {{ product.description|truncatewords:12 }}
+                        </p>
+
+                        <p class="price">
+                            ${{ product.price }}
+                        </p>
+
+                        <p>
+                            Stock: {{ product.stock }}
+                        </p>
+
+                        <a href="{% url 'product_detail' product.id %}"
+                           class="btn btn-primary w-100">
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="col-12 text-center">
+
+                <h5>No products available yet.</h5>
+
+                <p>
+                    Please check back later.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="text-center mt-5">
+
+        <a href="{% url 'products' %}"
+           class="btn btn-outline-primary btn-lg">
+            View All Products
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section" id="about">
+
+    <div class="container">
+
+        <h2 class="section-title">About ShopNow</h2>
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-8 text-center">
+
+                <p class="lead">
+
+                    ShopNow is an online shopping platform
+                    designed to make shopping easier and faster.
+
+                    We provide different products at affordable
+                    prices and help customers enjoy a convenient
+                    online shopping experience.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT SECTION -->
+
+<section class="contact-section" id="contact">
+
+    <div class="container">
+
+        <h2 class="section-title">Contact Us</h2>
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-6 text-center">
+
+                <p>
+                    Do you have any questions?
+                    Feel free to contact us.
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    support@shopnow.com
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    +252 63 0000000
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <p class="mb-0">
+            &copy; 2026 ShopNow. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+{% endblock %}

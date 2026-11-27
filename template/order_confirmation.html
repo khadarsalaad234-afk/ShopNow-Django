@@ -1,0 +1,64 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Order Confirmed - ShopNow{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="card shadow-sm mx-auto" style="max-width: 700px;">
+
+        <div class="card-body p-4">
+
+            <div class="text-center mb-4">
+                <h2 class="text-success">Order Successful!</h2>
+                <p>Thank you for shopping with ShopNow.</p>
+            </div>
+
+            <hr>
+
+            <h5>Order Details</h5>
+
+            <p><strong>Order ID:</strong> #{{ order.id }}</p>
+            <p><strong>Name:</strong> {{ order.full_name }}</p>
+            <p><strong>Phone:</strong> {{ order.phone }}</p>
+            <p><strong>Address:</strong> {{ order.address }}</p>
+            <p><strong>Status:</strong> {{ order.status }}</p>
+            <p><strong>Date:</strong> {{ order.created_at }}</p>
+
+            <hr>
+
+            <h5>Purchased Products</h5>
+
+            {% for item in order.items.all %}
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>{{ item.product_name }} × {{ item.quantity }}</span>
+                    <span>${{ item.subtotal }}</span>
+                </div>
+
+            {% endfor %}
+
+            <hr>
+
+            <h4 class="text-end">
+                Total: ${{ order.total_price }}
+            </h4>
+
+            <div class="text-center mt-4">
+
+                <a href="{% url 'products' %}"
+                   class="btn btn-primary">
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

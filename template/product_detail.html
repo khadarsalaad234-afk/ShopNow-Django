@@ -1,0 +1,80 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} - ShopNow{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-md-6">
+
+            {% if product.image_url %}
+
+                <img src="{{ product.image_url }}"
+                     class="img-fluid rounded shadow"
+                     alt="{{ product.name }}">
+
+            {% else %}
+
+                <div class="bg-light p-5 text-center">
+                    No Image Available
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="col-md-6">
+
+            <h1>{{ product.name }}</h1>
+
+            <h3 class="text-primary mt-3">
+                ${{ product.price }}
+            </h3>
+
+            <hr>
+
+            <h5>Description</h5>
+
+            <p>{{ product.description }}</p>
+
+            <p>
+                <strong>Available Stock:</strong>
+                {{ product.stock }}
+            </p>
+
+            {% if product.stock > 0 %}
+
+                <form method="POST" action="{% url 'add_to_cart' product.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-primary">
+                        Add to Cart
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <button class="btn btn-secondary" disabled>
+                    Out of Stock
+                </button>
+
+            {% endif %}
+
+            <a href="{% url 'products' %}"
+               class="btn btn-outline-dark mt-2">
+                Back to Products
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
