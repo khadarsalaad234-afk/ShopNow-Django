@@ -7,7 +7,7 @@ from django.contrib import messages
 from django.db import transaction
 
 from .models import Product, Profile, CartItem, Order, OrderItem
-
+from decimal import Decimal, InvalidOperation
 
 # HOME
 def home(request):
@@ -282,4 +282,131 @@ def order_confirmation(request, id):
 
     return render(request, 'order_confirmation.html', {
         'order': order
+    })
+
+
+# CREATE PRODUCT
+@login_required(login_url='login')
+def product_create(request):
+
+    if not request.user.is_staff:
+        messages.error(request, "You are not allowed to add products!")
+        return redirect('products')
+
+    if request.method == "POST":
+
+        name = request.POST.get('name', '').strip()
+        price = request.POST.get('price', '').strip()
+        description = request.POST.get('description', '').strip()
+        image_url = request.POST.get('image_url', '').strip()
+        stock = request.POST.get('stock', '').strip()
+
+        if not name or not price or not description or not stock:
+            messages.error(request, "All required fields must be filled!")
+
+        else:
+            try:
+                price = Decimal(price)
+                stock = int(stock)
+
+                if price <= 0:
+                    messages.error(request, "Price must be greater than zero!")
+
+                elif stock < 0:
+                    messages.error(request, "Stock cannot be negative!")
+
+                else:
+                    Product.objects.create(
+                        name=name,
+                        price=price,
+                        description=description,
+                        image_url=image_url,
+                        stock=stock
+                    )
+
+                    messages.success(request, "Product saved successfully!")
+                    return redirect('products')
+
+            except (InvalidOperation, ValueError):
+                messages.error(request, "Please enter a valid price and stock!")
+
+    return render(request, 'product_form.html')
+
+
+
+
+# UPDATE PRODUCT
+@login_required(login_url='login')
+def product_update(request, id):
+
+    if not request.user.is_staff:
+        messages.error(request, "You are not allowed to edit products!")
+        return redirect('products')
+
+    product = get_object_or_404(Product, id=id)
+
+    if request.method == "POST":
+
+        name = request.POST.get('name', '').strip()
+        price = request.POST.get('price', '').strip()
+        description = request.POST.get('description', '').strip()
+        image_url = request.POST.get('image_url', '').strip()
+        stock = request.POST.get('stock', '').strip()
+
+        if not name or not price or not description or not stock:
+            messages.error(request, "All required fields must be filled!")
+
+        else:
+            try:
+                price = Decimal(price)
+                stock = int(stock)
+
+                if price <= 0:
+                    messages.error(request, "Price must be greater than zero!")
+
+                elif stock < 0:
+                    messages.error(request, "Stock cannot be negative!")
+
+                else:
+                    product.name = name
+                    product.price = price
+                    product.description = description
+                    product.image_url = image_url
+                    product.stock = stock
+
+                    product.save()
+
+                    messages.success(request, "Product updated successfully!")
+                    return redirect('products')
+
+            except (InvalidOperation, ValueError):
+                messages.error(request, "Please enter a valid price and stock!")
+
+    return render(request, 'product_form.html', {
+        'product': product
+    })
+
+
+
+
+# DELETE PRODUCT
+@login_required(login_url='login')
+def product_delete(request, id):
+
+    if not request.user.is_staff:
+        messages.error(request, "You are not allowed to delete products!")
+        return redirect('products')
+
+    product = get_object_or_404(Product, id=id)
+
+    if request.method == "POST":
+
+        product.delete()
+
+        messages.success(request, "Product deleted successfully!")
+
+        return redirect('products')
+
+    return render(request, 'product_delete.html', {
+        'product': product
     })

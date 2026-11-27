@@ -1,0 +1,103 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Product Form - ShopNow{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        {% if product %}
+                            Edit Product
+                        {% else %}
+                            Add New Product
+                        {% endif %}
+                    </h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Product Name</label>
+                            <input type="text"
+                                   name="name"
+                                   class="form-control"
+                                   value="{{ product.name|default:'' }}"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Price</label>
+                            <input type="number"
+                                   name="price"
+                                   class="form-control"
+                                   step="0.01"
+                                   min="0.01"
+                                   value="{{ product.price|default:'' }}"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description"
+                                      class="form-control"
+                                      rows="4"
+                                      required>{{ product.description|default:'' }}</textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Image URL</label>
+                            <input type="url"
+                                   name="image_url"
+                                   class="form-control"
+                                   value="{{ product.image_url|default:'' }}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Stock</label>
+                            <input type="number"
+                                   name="stock"
+                                   class="form-control"
+                                   min="0"
+                                   value="{{ product.stock|default:0 }}"
+                                   required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">
+                            {% if product %}
+                                Update Product
+                            {% else %}
+                                Save Product
+                            {% endif %}
+                        </button>
+
+                        <a href="{% url 'products' %}"
+                           class="btn btn-secondary w-100 mt-2">
+                            Cancel
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

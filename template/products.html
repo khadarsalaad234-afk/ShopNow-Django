@@ -7,8 +7,19 @@
 
 <div class="container mt-5">
 
+    <!-- PAGE TITLE -->
     <h2 class="text-center mb-4">Our Products</h2>
 
+    <!-- ADD PRODUCT BUTTON -->
+    {% if user.is_staff %}
+        <div class="text-end mb-4">
+            <a href="{% url 'product_create' %}" class="btn btn-success">
+                + Add Product
+            </a>
+        </div>
+    {% endif %}
+
+    <!-- PRODUCTS -->
     <div class="row g-4">
 
         {% for product in products %}
@@ -17,6 +28,7 @@
 
             <div class="card h-100 shadow-sm">
 
+                <!-- PRODUCT IMAGE -->
                 {% if product.image_url %}
                     <img src="{{ product.image_url }}"
                          class="card-img-top"
@@ -24,6 +36,7 @@
                          alt="{{ product.name }}">
                 {% endif %}
 
+                <!-- PRODUCT DETAILS -->
                 <div class="card-body">
 
                     <h5 class="card-title">
@@ -43,10 +56,30 @@
 
                     <p>Stock: {{ product.stock }}</p>
 
+                    <!-- VIEW DETAILS -->
                     <a href="{% url 'product_detail' product.id %}"
                        class="btn btn-primary w-100">
                         View Details
                     </a>
+
+                    <!-- EDIT AND DELETE -->
+                    {% if user.is_staff %}
+
+                        <div class="d-flex gap-2 mt-2">
+
+                            <a href="{% url 'product_update' product.id %}"
+                               class="btn btn-warning w-50">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'product_delete' product.id %}"
+                               class="btn btn-danger w-50">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    {% endif %}
 
                 </div>
 
@@ -56,7 +89,9 @@
 
         {% empty %}
 
-        <p class="text-center">No products available yet.</p>
+        <div class="col-12">
+            <p class="text-center">No products available yet.</p>
+        </div>
 
         {% endfor %}
 
