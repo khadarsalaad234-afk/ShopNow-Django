@@ -1,3 +1,4 @@
+# This is the file we use for our database models.
 
 from django.db import models
 from django.contrib.auth.models import User
