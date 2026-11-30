@@ -48,3 +48,11 @@ The purpose of this project is to develop an online shopping system that makes p
 Developer
 
 Developed as a University Project.
+
+- Search Products
+- Edit/Update Products
+- Delete Products
+- Form Validation
+- Shopping Cart
+- Checkout
+- Order Confirmation
